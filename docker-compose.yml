@@ -1,0 +1,21 @@
+version: "3.8"
+
+services:
+  monitor:
+    build: .
+    container_name: system_monitor
+    volumes:
+      - ./system_log.txt:/app/system_log.txt
+      - ./system_report.md:/app/system_report.md
+
+  web:
+    image: python:3.10-slim
+    container_name: system_monitor_web
+    working_dir: /app
+    volumes:
+      - ./system_log.txt:/app/system_log.txt
+      - ./system_report.md:/app/system_report.md
+      - ./web:/app/web
+    command: sh -c "pip install -r web/requirements.txt && python web/app.py"
+    ports:
+      - "5000:5000"

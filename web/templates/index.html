@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>System Monitor</title>
+    <link rel="stylesheet" href="/static/style.css">
+    <meta http-equiv="refresh" content="5">
+</head>
+<body>
+
+<div class="container">
+    <h1>System Monitor Dashboard</h1>
+
+    <div class="card">
+        <p>CPU Usage</p>
+        <h2>{{ cpu }}</h2>
+    </div>
+
+    <div class="card">
+        <p>RAM Usage</p>
+        <h2>{{ ram }}</h2>
+    </div>
+
+    <div class="card">
+        <p>Disk Usage</p>
+        <h2>{{ disk }}</h2>
+    </div>
+
+    <div class="card">
+        <p>System Load</p>
+        <h2>{{ load }}</h2>
+    </div>
+
+    <div class="card">
+        <a href="/report" target="_blank">
+            <button style="
+                padding: 12px 25px;
+                font-size: 16px;
+                border-radius: 6px;
+                border: none;
+                background: #2ecc71;
+                color: black;
+                cursor: pointer;">
+                 Download System Report
+            </button>
+        </a>
+    </div>
+</div>
+
+</body>
+</html>
